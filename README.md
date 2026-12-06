@@ -1,96 +1,70 @@
-### **GitHub Project: ft_printf**
+# ft_printf
 
-#### **Project Description**
-This project is a reimplementation of the `printf` function. It is written in C and mimics the behavior of the standard `printf` function by supporting the `%c`, `%s`, `%p`, `%d`, `%i`, `%u`, `%x`, `%X`, and `%%` format specifiers. The goal of this project is to help students learn advanced concepts such as dynamic memory management, writing operations (`write`), and variadic functions (`va_list`, `va_arg`) in C.
+A from-scratch re-implementation of the C `printf` function.
 
----
+![Language: C](https://img.shields.io/badge/language-C-00599C) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![42 School](https://img.shields.io/badge/42-school%20project-000000)
 
-### **Features**
-- **Supported Format Specifiers:**
-  - `%c` : Prints a character.
-  - `%s` : Prints a string (`(nil)` if `NULL`).
-  - `%p` : Prints a pointer address in hexadecimal format.
-  - `%d`, `%i` : Prints signed integers.
-  - `%u` : Prints unsigned integers.
-  - `%x`, `%X` : Prints hexadecimal (lowercase and uppercase).
-  - `%%` : Prints a percent sign (`%`).
+## What it is
 
-- **42 Norm Compliance:** The code is structured according to 42 School's Norm standards.
-- **Recursive Hexadecimal and Integer Printing:** Efficient recursive implementations like `ft_puthex` and `ft_putnbr`.
+ft_printf is a [42 school](https://42.fr) project. The subject asks for a function with the prototype
+`int ft_printf(const char *format, ...)`, built on variadic arguments (`va_list`) and `write`, packaged as the static library `libftprintf.a`.
 
----
+## Supported conversions
 
-### **File Structure**
-- **`ft_printf.c`**:
-  - Contains the main `ft_printf` function that processes the format string and calls the appropriate helper functions.
+| Specifier | Output |
+| --- | --- |
+| `%c` | a single character |
+| `%s` | a string |
+| `%p` | a pointer in hexadecimal |
+| `%d`, `%i` | signed decimal integer |
+| `%u` | unsigned decimal integer |
+| `%x`, `%X` | hexadecimal, lowercase / uppercase |
+| `%%` | a literal percent sign |
 
-- **`ft_printf_func.c`**:
-  - Contains helper functions for handling supported format specifiers (`ft_putstr`, `ft_putnbr`, `ft_puthex`, `ft_putptr`).
+Number printing is done recursively (`ft_putnbr`, `ft_putunbr`, `ft_puthex`, `ft_puthexp`).
 
-- **`ft_printf.h`**:
-  - Includes all function prototypes and necessary `#include` directives.
+## Tech stack
 
-- **`Makefile`**:
-  - Provides rules for compiling and cleaning the project.
+C, built with `cc -Wall -Wextra -Werror`, GNU Make and `ar`. Written to follow the 42 Norm.
 
----
+## Build and use
 
-### **Usage**
-1. **Compile the Library:**
-   ```bash
-   make
-   ```
+From the `ft_printf/` directory:
 
-2. **Testing the Library:**
-   Create a `main.c` file and link the library as follows:
-   ```bash
-   cc -Wall -Wextra -Werror main.c -L. -lftprintf
-   ./a.out
-   ```
+```bash
+make            # builds libftprintf.a
+make clean      # remove object files
+make fclean     # remove the library
+make re         # rebuild
+```
 
-3. **Example `ft_printf` Usage:**
-   ```c
-   ft_printf("Hexadecimal: %x\n", 255);
-   ft_printf("Pointer: %p\n", &main);
-   ft_printf("Char: %c, String: %s\n", 'A', "Hello, World!");
-   ```
+Link it into your own program:
 
----
+```bash
+cc -Wall -Wextra -Werror main.c -L. -lftprintf
+```
 
-### **Makefile Targets**
-- **`make`**: Builds the library (`libftprintf.a`).
-- **`make clean`**: Removes object files (`.o` files).
-- **`make fclean`**: Removes object files and the library.
-- **`make re`**: Cleans and rebuilds the library.
+```c
+#include "ft_printf.h"
 
----
+int main(void)
+{
+    ft_printf("Char: %c, String: %s, Decimal: %d\n", 'A', "Hello", 42);
+    ft_printf("Hex: %x / %X, Pointer: %p\n", 255, 255, &main);
+    return (0);
+}
+```
 
-### **Example Outputs**
-1. **Format String Example:**
-   ```c
-   ft_printf("Char: %c, String: %s, Decimal: %d\n", 'A', "Hello", 42);
-   ```
-   **Output:**
-   ```
-   Char: A, String: Hello, Decimal: 42
-   ```
+## Project structure
 
-2. **Pointer and Hexadecimal Example:**
-   ```c
-   ft_printf("Pointer: %p, Hex: %x, Upper Hex: %X\n", &main, 255, 255);
-   ```
-   **Output:**
-   ```
-   Pointer: 0x7ffeebbcc420, Hex: ff, Upper Hex: FF
-   ```
+```
+ft_printf/
+  Makefile
+  ft_printf.c        format-string parsing and ft_printf
+  ft_printf_func.c   helpers for each conversion
+  ft_printf.h
+```
 
----
+## License
 
-### **Contribution and Development**
-You are welcome to contribute and enhance the project. Please follow these steps:
-1. Fork the repository.
-2. Create a new branch (`feature/your-feature`).
-3. Make your changes and commit them.
-4. Submit a pull request.
-
----
+Released under the [MIT License](LICENSE). Copyright (c) 2024-2026 Batuhan Kıskaç.
